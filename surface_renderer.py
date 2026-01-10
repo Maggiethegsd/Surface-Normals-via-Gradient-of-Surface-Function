@@ -1,18 +1,22 @@
 import numpy as np
 import scipy.differentiate as sp_differentiate
-import matplotlib.pyplot as plt 
-from matplotlib import cm
-import sequential_renderer
 import time
-from console_colors import bcolors
 
 # introduce multithreading
 import os
 import matplotlib
+from matplotlib import cm
+import matplotlib.pyplot as plt 
 matplotlib.use('Agg')
 import multiprocessing
 
+#dependencies (other files in repo)
+from console_colors import bcolors
+import sequential_renderer
+
 # %matplotlib qt
+# for interactive 3D axes
+# to use this, use an interactive python shell such as in Spyder
 
 class Point:
     def __init__(self, x, y, z):
@@ -232,3 +236,4 @@ if __name__ == '__main__':
     print(f'\nTotal time taken to render {frame_success} frames: {render_time_taken} sec')
     
     sequential_renderer.generate_video(anim_frame_save_path, anim_fps, f'{anim_title}.{anim_extension}')
+
